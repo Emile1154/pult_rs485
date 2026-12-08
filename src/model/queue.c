@@ -1,43 +1,39 @@
 #include <model/queue.h>
 
-uint8_t items[64];
-uint8_t size = 0;
+static uint8_t items[MAX_SIZE_QUEUE];
+static uint8_t head = 0;
+static uint8_t tail = 0;
+static uint8_t count = 0;
 
 uint8_t isfull() {
-  if (size == 63)
-    return 1;
-  else
-    return 0;
+  return count >= MAX_SIZE_QUEUE ? 1 : 0;
 }
 
 uint8_t isempty() {
-  if (size == 0)
-    return 1;
-  else
-    return 0;
+  return count == 0 ? 1 : 0;
 }
 
 void push(uint8_t newitem) {
   if (isfull()) {
-
-  } else {
-    items[size] = newitem;
-    size++;
+    return;
   }
+  items[tail] = newitem;
+  tail = (tail + 1) % MAX_SIZE_QUEUE;
+  count++;
 }
 
 uint8_t pop() {
-    if(isempty() ) {
-        return 255;
-    } 
-    if(size == 1){
-        size--;
-        return items[0];
-    }
-    uint8_t tmp = items[0];
-    for(uint8_t i = 1 ; i < size; i++){
-        items[i-1] = items[i];
-    }
-    size--;
-    return tmp;
+  if (isempty()) {
+    return 255;
+  }
+  uint8_t tmp = items[head];
+  head = (head + 1) % MAX_SIZE_QUEUE;
+  count--;
+  return tmp;
+}
+
+void queue_clear() {
+  head = 0;
+  tail = 0;
+  count = 0;
 }

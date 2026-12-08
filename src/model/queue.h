@@ -11,5 +11,6 @@ uint8_t isfull();
 uint8_t isempty();
 void push(uint8_t newitem);
 uint8_t pop();
+void queue_clear();
 
 #endif

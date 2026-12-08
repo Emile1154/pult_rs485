@@ -48,4 +48,22 @@
 #define MAX_REQUESTS          9          //max size for request_arr;  
 #define MAX_SIZE_QUEUE        64         // queue request max size
 
+/*=======================SYSTEM CONFIGURATION SETTINGS==============================*/
+#define PANEL_SYSTEM_ID       247        // 0xF7 default slave address for system commands
+#define DEFAULT_MAX_SPEED     5000
+#define POT_POLL_INTERVAL     2000       // 200 ms at 10 kHz tick rate
+#define DEBOUNCE_TICKS        250        // 25 ms at 10 kHz tick rate
+#define BROADCAST_DELAY       500        // 50 ms turnaround delay after broadcast address 0
+
+/*=======================SYSTEM MODBUS REGISTERS====================================*/
+#define SYS_REG_MAGIC_VER     0x0000     // read-only, returns 0x5001
+#define SYS_REG_CMD_COUNT     0x0001     // read-only, returns MAX_REQUESTS
+#define SYS_REG_ACTION        0x0002     // write-only: 1=save, 2=load, 3=reset defaults
+#define SYS_REG_PANEL_ID      0x0003     // R/W, valid 1..247
+#define SYS_REG_MAX_SPEED     0x0004     // R/W, valid 1..65535
+#define SYS_REG_BAUD_CODE     0x0005     // R/W, 0=9600..4=115200
+#define SYS_REG_PARITY_CODE   0x0006     // R/W, 0=8N1, 1=8E1, 2=8O1
+#define SYS_REG_CMD_BASE      0x0100     // command i occupies base + i*8 .. +5
+#define SYS_REG_CMD_STRIDE    8
+
 #endif

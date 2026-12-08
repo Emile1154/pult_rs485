@@ -6,5 +6,6 @@
 
 void     init_adc();
 uint16_t adc_read(uint8_t channel);
+uint16_t adc_read_scaled(uint8_t channel, uint16_t max_speed);
 
 #endif

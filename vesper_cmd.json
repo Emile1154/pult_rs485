@@ -1,0 +1,110 @@
+{
+  "project_version": 1,
+  "name": "",
+  "notes": "",
+  "connection": {
+    "port": "",
+    "baudrate": 9600,
+    "parity": "8O1",
+    "panel_id": 247,
+    "timeout": 1.0
+  },
+  "system_settings": {
+    "panel_id": 247,
+    "max_speed": 5000,
+    "baud_code": 0,
+    "parity_code": 2
+  },
+  "commands": [
+    {
+      "index": 0,
+      "key": "STOP_ALL",
+      "slave_id": 0,
+      "func_code": 6,
+      "reg_addr": 0,
+      "reg_count": 1,
+      "value0": 0,
+      "value1": 0
+    },
+    {
+      "index": 1,
+      "key": "START_ALL_CW",
+      "slave_id": 0,
+      "func_code": 6,
+      "reg_addr": 0,
+      "reg_count": 1,
+      "value0": 1,
+      "value1": 0
+    },
+    {
+      "index": 2,
+      "key": "START_ALL_CCW",
+      "slave_id": 0,
+      "func_code": 6,
+      "reg_addr": 0,
+      "reg_count": 1,
+      "value0": 2,
+      "value1": 0
+    },
+    {
+      "index": 3,
+      "key": "LAYER_START_MAX_CW",
+      "slave_id": 2,
+      "func_code": 16,
+      "reg_addr": 0,
+      "reg_count": 2,
+      "value0": 1,
+      "value1": 5000
+    },
+    {
+      "index": 4,
+      "key": "LAYER_START_MAX_CCW",
+      "slave_id": 2,
+      "func_code": 16,
+      "reg_addr": 0,
+      "reg_count": 2,
+      "value0": 2,
+      "value1": 5000
+    },
+    {
+      "index": 5,
+      "key": "LAYER_STOP_SET_SPEED",
+      "slave_id": 2,
+      "func_code": 16,
+      "reg_addr": 0,
+      "reg_count": 2,
+      "value0": 0,
+      "value1": 0
+    },
+    {
+      "index": 6,
+      "key": "LAYER_SET_SPEED",
+      "slave_id": 2,
+      "func_code": 6,
+      "reg_addr": 1,
+      "reg_count": 1,
+      "value0": 0,
+      "value1": 0
+    },
+    {
+      "index": 7,
+      "key": "REEL_SET_SPEED",
+      "slave_id": 1,
+      "func_code": 6,
+      "reg_addr": 1,
+      "reg_count": 1,
+      "value0": 0,
+      "value1": 0
+    },
+    {
+      "index": 8,
+      "key": "LAYER_REVERSE",
+      "slave_id": 2,
+      "func_code": 6,
+      "reg_addr": 0,
+      "reg_count": 1,
+      "value0": 0,
+      "value1": 0
+    }
+  ]
+}

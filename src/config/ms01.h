@@ -8,6 +8,6 @@
 
 ISR(TIMER1_COMPA_vect);
 void init_timer();
-uint64_t get_ms();
+uint32_t get_ms();
 
 #endif

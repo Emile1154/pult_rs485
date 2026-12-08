@@ -5,32 +5,29 @@
 
 
 #include <SoftwareSerial.h>
-SoftwareSerial debug(8,10);
-
-void run_debug() {
-    debug.begin(9600);   //SERIAL 8 1 NONE 
+inline SoftwareSerial &debug_serial() {
+    static SoftwareSerial debug(8, 10);
+    return debug;
 }
 
-void println(const char * str) {
-    debug.println(str);
+inline void run_debug() {
+    debug_serial().begin(9600);   //SERIAL 8 1 NONE 
 }
 
-void print(const char * str) {
-    debug.print(str);
+inline void println(const char * str) {
+    debug_serial().println(str);
 }
 
-void print(uint32_t val) {
-    debug.print(val);
+inline void print(const char * str) {
+    debug_serial().print(str);
 }
 
-void println(uint32_t val) {
-    debug.println(val);
+inline void print(uint32_t val) {
+    debug_serial().print(val);
 }
 
-
-
-
-
-
+inline void println(uint32_t val) {
+    debug_serial().println(val);
+}
 
 #endif

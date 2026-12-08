@@ -1,19 +1,12 @@
 #include <config/adc_cfg.h>
 
-// static uint16_t adc_filter(){
-
-// }
-
 void init_adc(){
-    ADCSRA |= ( 1 << ADEN );
-    ADCSRA |= ( 1 << ADPS2 )|( 1 << ADPS1 )|( 1 << ADPS0 );
-    ADMUX  |= ( 0 << REFS1 ) | (1 << REFS0 );
-    ADMUX  |= (0 << MUX3 ) | (1 << MUX2 ) | (1 << MUX1 ) | (1 << MUX0);
-    ADMUX  &= ~(1 << ADLAR);
+    // direct assignment clears stale REFS1/MUX3/ADLAR bits
+    ADMUX  = (1 << REFS0) | (1 << MUX2) | (1 << MUX1) | (1 << MUX0);
+    ADCSRA = (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
 }
 
-
-uint16_t adc_read(uint8_t channel){
+static uint32_t adc_read_raw(uint8_t channel){
     uint32_t mid_ADS = 0;
     if( channel == 0){
         ADMUX &= ~(1 << MUX0 );
@@ -21,15 +14,31 @@ uint16_t adc_read(uint8_t channel){
     else{
         ADMUX |= (1 << MUX0 );
     }
+    // dummy conversion so the S&H settles after the MUX switch
+    ADCSRA |= ( 1 << ADSC );
+    while(ADCSRA & (1 << ADSC));
     for(uint8_t i = 0 ; i < 100; i++){
         ADCSRA |= ( 1 << ADSC );
         while(ADCSRA & (1 << ADSC));
         mid_ADS =  mid_ADS + ADC;
     }
-    mid_ADS = mid_ADS/100;
-    mid_ADS = mid_ADS*5;
+    return mid_ADS;
+}
+
+uint16_t adc_read(uint8_t channel){
+    uint32_t mid_ADS = adc_read_raw(channel);
+    mid_ADS = (mid_ADS * 5) / 100;
     if( mid_ADS > 5000 ){
         mid_ADS = 5000;
     }
     return (uint16_t)(mid_ADS);
+}
+
+uint16_t adc_read_scaled(uint8_t channel, uint16_t max_speed){
+    uint32_t mid_ADS = adc_read_raw(channel);
+    uint32_t scaled = (mid_ADS * (uint32_t)max_speed) / 102300UL;
+    if( scaled > max_speed ){
+        scaled = max_speed;
+    }
+    return (uint16_t)scaled;
 }
